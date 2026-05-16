@@ -1,60 +1,10 @@
-"use client";
+import { prisma } from "@/lib/prisma";
+import SkillsTable from "./SkillsTable";
 
-import { Plus, Edit, Trash2 } from "lucide-react";
+export default async function ManageSkillsPage() {
+  const skills = await prisma.skill.findMany({
+    orderBy: { category: "asc" }
+  });
 
-const mockSkills = [
-  { id: "1", name: "React.js", category: "Frontend" },
-  { id: "2", name: "Node.js", category: "Backend" },
-  { id: "3", name: "PostgreSQL", category: "Database" },
-  { id: "4", name: "WordPress", category: "CMS & Tools" },
-];
-
-export default function ManageSkills() {
-  return (
-    <div>
-      <div className="flex justify-between items-center mb-8">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground">Manage Skills</h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1">Add, edit, or delete your technical skills.</p>
-        </div>
-        <button className="px-4 py-2 bg-primary text-white rounded-xl flex items-center gap-2 hover:bg-blue-600 transition-colors shadow-lg">
-          <Plus size={18} /> Add Skill
-        </button>
-      </div>
-
-      <div className="glass rounded-3xl overflow-hidden">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="border-b border-gray-200 dark:border-gray-800 text-gray-500 dark:text-gray-400 text-sm">
-              <th className="px-6 py-4 font-medium">Name</th>
-              <th className="px-6 py-4 font-medium">Category</th>
-              <th className="px-6 py-4 font-medium text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {mockSkills.map((skill) => (
-              <tr key={skill.id} className="border-b border-gray-200 dark:border-gray-800 last:border-0 hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors">
-                <td className="px-6 py-4 font-medium text-foreground">{skill.name}</td>
-                <td className="px-6 py-4 text-gray-500 dark:text-gray-400">
-                  <span className="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-xs font-semibold">
-                    {skill.category}
-                  </span>
-                </td>
-                <td className="px-6 py-4 text-right">
-                  <div className="flex justify-end gap-3">
-                    <button className="p-2 text-blue-500 hover:bg-blue-500/10 rounded-lg transition-colors">
-                      <Edit size={18} />
-                    </button>
-                    <button className="p-2 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors">
-                      <Trash2 size={18} />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
+  return <SkillsTable initialSkills={skills} />;
 }
